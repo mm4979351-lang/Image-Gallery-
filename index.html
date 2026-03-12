@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Pixel Gallery - Advanced Image Gallery</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    </head>
+    <body>
+        <!-- Loading Spinner -->
+        <div class="loader" id="loader">
+            <div class="spinner"></div>
+            <p class="loading-text">Loading Gallery...</p>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <h1 class="logo">
+                    <i class="fas fa-images"></i>
+                    <span>Pixel</span>Gallery
+                </h1>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput"
+                        placeholder="Search images..."
+                        aria-label="Search images">
+                </div>
+                <div class="header-buttons">
+                    <button class="upload-btn" id="uploadBtn"
+                        title="Upload Image">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <input type="file" id="imageUpload" accept="image/*"
+                        multiple hidden>
+                    <button class="settings-btn" id="settingsBtn"
+                        title="Settings">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                    <button class="theme-toggle" id="themeToggle"
+                        title="Toggle Dark/Light Mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Settings Panel -->
+        <div class="settings-panel" id="settingsPanel">
+            <h3><i class="fas fa-sliders-h"></i> Settings</h3>
+
+            <div class="setting-item">
+                <label>Dark Mode</label>
+                <label class="toggle">
+                    <input type="checkbox" id="darkModeToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <label>Animations</label>
+                <label class="toggle">
+                    <input type="checkbox" id="animationsToggle" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <label>Hover Effects</label>
+                <label class="toggle">
+                    <input type="checkbox" id="hoverEffectsToggle" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <label>Layout</label>
+                <select id="layoutSelect">
+                    <option value="grid">Grid</option>
+                    <option value="masonry">Masonry</option>
+                </select>
+            </div>
+
+            <div class="setting-item">
+                <label>Image Size</label>
+                <select id="imageSizeSelect">
+                    <option value="small">Small</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="large">Large</option>
+                </select>
+            </div>
+
+            <button class="reset-btn" id="resetSettings">
+                <i class="fas fa-redo"></i> Reset to Default
+            </button>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Category Filters -->
+                <div class="filter-container">
+                    <button class="filter-btn active" data-category="all"
+                        aria-label="Show all images">
+                        <i class="fas fa-th"></i> All
+                    </button>
+                    <button class="filter-btn" data-category="nature"
+                        aria-label="Filter nature images">
+                        <i class="fas fa-tree"></i> Nature
+                    </button>
+                    <button class="filter-btn" data-category="fitness"
+                        aria-label="Filter fitness images">
+                        <i class="fas fa-dumbbell"></i> Fitness
+                    </button>
+                    <button class="filter-btn" data-category="travel"
+                        aria-label="Filter travel images">
+                        <i class="fas fa-plane"></i> Travel
+                    </button>
+                    <button class="filter-btn" data-category="food"
+                        aria-label="Filter food images">
+                        <i class="fas fa-utensils"></i> Food
+                    </button>
+                    <button class="filter-btn" data-category="architecture"
+                        aria-label="Filter architecture images">
+                        <i class="fas fa-building"></i> Architecture
+                    </button>
+                </div>
+
+                <!-- Image Count -->
+                <div class="gallery-info">
+                    <span id="imageCount">104 images</span>
+                </div>
+
+                <!-- Gallery Grid -->
+                <div class="gallery" id="gallery">
+                    <!-- Images will be inserted by JavaScript -->
+                </div>
+
+                <!-- No Results Message -->
+                <div class="no-results" id="noResults">
+                    <i class="fas fa-search"></i>
+                    <p>No images found</p>
+                    <button class="reset-filter-btn" id="resetFilterBtn">Reset
+                        Filters</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Lightbox -->
+        <div class="lightbox" id="lightbox">
+            <div class="lightbox-overlay" id="lightboxOverlay"></div>
+            <div class="lightbox-content">
+                <button class="lightbox-close" id="lightboxClose"
+                    aria-label="Close lightbox">
+                    <i class="fas fa-times"></i>
+                </button>
+                <button class="lightbox-nav lightbox-prev" id="lightboxPrev"
+                    aria-label="Previous image">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="lightbox-nav lightbox-next" id="lightboxNext"
+                    aria-label="Next image">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <div class="lightbox-image-container" id="lightboxContainer">
+                    <img src alt id="lightboxImage">
+                    <div class="lightbox-caption">
+                        <h3 id="lightboxTitle"></h3>
+                        <p id="lightboxCategory"></p>
+                    </div>
+                </div>
+                <div class="lightbox-controls">
+                    <button class="lightbox-btn" id="zoomInBtn"
+                        title="Zoom In (+)" aria-label="Zoom in">
+                        <i class="fas fa-search-plus"></i>
+                    </button>
+                    <button class="lightbox-btn" id="zoomOutBtn"
+                        title="Zoom Out (-)" aria-label="Zoom out">
+                        <i class="fas fa-search-minus"></i>
+                    </button>
+                    <button class="lightbox-btn" id="shareBtn" title="Share"
+                        aria-label="Share image">
+                        <i class="fas fa-share-alt"></i>
+                    </button>
+                    <button class="lightbox-btn" id="copyLinkBtn"
+                        title="Copy Link" aria-label="Copy image link">
+                        <i class="fas fa-link"></i>
+                    </button>
+                    <button class="lightbox-btn" id="downloadBtn"
+                        title="Download" aria-label="Download image">
+                        <i class="fas fa-download"></i>
+                    </button>
+                    <button class="lightbox-btn" id="fullscreenBtn"
+                        title="Fullscreen" aria-label="Toggle fullscreen">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+                <div class="lightbox-meta" id="lightboxMeta">
+                    <span><i class="fas fa-calendar"></i> <span
+                            id="metaDate">2024-01-15</span></span>
+                    <span><i class="fas fa-expand"></i> <span
+                            id="metaResolution">4K</span></span>
+                </div>
+                <div class="lightbox-counter" id="lightboxCounter">
+                    <span id="currentIndex">1</span> / <span
+                        id="totalImages">104</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll to Top Button -->
+        <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+
+        <script src="script.js"></script>
+    </body>
+</html>
